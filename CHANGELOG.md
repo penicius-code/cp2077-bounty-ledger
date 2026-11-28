@@ -14,13 +14,13 @@ Bounty Ledger 1.0.0 to 1.1.6 and NCPD Uplink 1.0.0 were built on game version 2.
 ### Fixed
 - Thread safety. In game version 2.x the bounty, kill and scan hooks run on parallel job threads; pushing onto a shared list from there can corrupt it (a game crash was traced to such a push). The hooks now only zero the vanilla payout and mark the NPC itself (kill context, warrant flags); claims, death downgrades, scans and warrant outcomes are queued as requests and handled by the ledger's own system. Lawful arrest reads the NPC's own flags. Rules, prices, journal and the Uplink window are unchanged.
 
-Not run in game yet; compiles with 0 errors on 2.5.
+Tested in game, not extensively; compiles with 0 errors on 2.5.
 
 ## Bounty Ledger 1.1.7 - 2026-11-23
 ### Fixed
 - A warrant target killed by someone else (a gang, a police officer, a car) is no longer journalled as the player's kill; the NCPD Uplink shows it as "died (not by V)".
 
-In use in the author's game and working; no written test record.
+In use in the author's game and working; tested, not extensively.
 
 ## Bounty Ledger 1.1.6 - 2026-11-07
 ### Fixed
