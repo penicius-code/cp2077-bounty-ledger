@@ -1,7 +1,7 @@
 # Bounty Ledger
 
 NCPD street bounties as a warrant system: price by wanted stars, more for bringing targets in alive, and a delayed payout in one batch, with an NCPD Uplink window for the claim file, for Cyberpunk 2077. Single-player only.
-Version: Bounty Ledger 1.2.0, NCPD Uplink 1.0.1 | For game version 2.5 | Status: 1.0.0 tested in game on 2.31 (prices, alive claim, death downgrade, scan rule and batching seen; the payout itself was not reached in that test); Bounty Ledger 1.1.7 and NCPD Uplink 1.0.0 in use in my game and working; Bounty Ledger 1.1.8 to 1.2.0 and NCPD Uplink 1.0.1 tested in game
+Version: Bounty Ledger 1.2.1, NCPD Uplink 1.0.1 | For game version 2.5 | Status: 1.0.0 tested in game on 2.31 (prices, alive claim, death downgrade, scan rule and batching seen; the payout itself was not reached in that test); Bounty Ledger 1.1.7 and NCPD Uplink 1.0.0 in use in my game and working; Bounty Ledger 1.1.8 to 1.2.0 and NCPD Uplink 1.0.1 tested in game; Bounty Ledger 1.2.1 not run in game yet
 
 **Download:** [latest release](https://github.com/penicius-code/cp2077-bounty-ledger/releases/latest) (zip; install steps below)
 
@@ -18,7 +18,7 @@ In the base game a street bounty is a reward scaled to the target's level, paid 
 Two redscript files (1,378 lines) and a Lua window for the Cyber Engine Tweaks overlay (370 lines). It changes: how much an NCPD street bounty pays, whether the target must be alive, when the money arrives, and what counts as a valid claim. Street Cred and kill XP stay vanilla.
 
 1. **Price by wanted stars.** Every generic NCPD bounty pays the price set for its star count. Named bounties keep their record value.
-2. **Alive pays full, dead pays less.** A target knocked out with a non-lethal takedown pays the alive rate (default 100 %); a dead target pays the dead rate (default 50 %). A target claimed alive that dies before the payout drops to the dead rate.
+2. **Alive pays full, dead pays less.** A target taken down alive (not dead when the claim is filed) pays the alive rate (default 100 %); a dead target pays the dead rate (default 50 %). A target claimed alive that dies before the payout drops to the dead rate.
 3. **No scan, no claim.** Your optics must have pulled the record (scanner tooltip or a completed scan) before the target went down.
 4. **NCPD pays later.** Claims collect into one batch that is paid after the processing time (default 10 game minutes), with the vanilla "Bounty collected" banner and an NCPD message from Regina Jones. Open claims are kept in the save.
 
@@ -106,6 +106,7 @@ NCPD Uplink hotkeys in CET > Bindings, unbound by default: "Pin NCPD uplink" kee
 | Ledger 1.0.1 to 1.1.6 | 2.31 | No written in-game test. |
 | Ledger 1.1.7, Uplink 1.0.0 | 2.5 | In use in the author's game and working (author's statement, 2026-11-24). Tested. |
 | Ledger 1.1.8 to 1.2.0, Uplink 1.0.1 | 2.5 | Tested in game. Compile: 0 errors against the 2.5 script set. Uplink 1.0.1 checked with an offline mock that behaves like CET 1.38.1 (script fields read as nil, methods work): totals, claims, lifetime line and rates show; Uplink 1.0.0 fails the same mock. |
+| Ledger 1.2.1 | 2.5 | Not run in game yet. Compile: 0 errors and no new warnings against the 2.5 script set. |
 | Screenshot | 2.5 | The window at the top was captured in game with the mod running. Its lifetime line shows 41 payouts and 117 claims, so batches have been paid in play; its journal shows claims lost because the target was not scanned. The version on screen was not recorded. |
 
 ## Compatibility
@@ -143,7 +144,7 @@ There is no recorded diagnosis story for this mod, so these are the design decis
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Latest: Bounty Ledger 1.2.0 and NCPD Uplink 1.0.1 (2026-11-26): the Uplink window reads the ledger through getters, because newer CET builds return nil for a script system's fields.
+See [CHANGELOG.md](CHANGELOG.md). Latest: Bounty Ledger 1.2.1 (2026-11-28): a target downed alive is filed as alive even when the game left the non-lethal flag off the hit.
 
 ## Credits and licence
 

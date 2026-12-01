@@ -2,6 +2,12 @@
 
 Bounty Ledger 1.0.0 to 1.1.6 and NCPD Uplink 1.0.0 were built on game version 2.31; 1.1.7 on 2.5. Only 1.0.0 has a written in-game test.
 
+## Bounty Ledger 1.2.1 - 2026-11-28
+### Fixed
+- A target left alive on the ground could be filed as deceased and paid the dead rate. 1.2.0 counted a Defeat as alive only when every hit carried the non-lethal flag, and a claim without a recorded takedown only when the NPC was unconscious; the game leaves that flag off some knockdowns. Now a claim is alive when the target is not dead at filing (a Defeat, or no recorded takedown). A normal kill is still dead, and a target claimed alive that dies before the payout still drops to the dead rate. Warrant arrests keep their own rule. No save or settings change; claims filed before the update keep their label.
+
+NCPD Uplink stays 1.0.1. Not run in game yet; compiles with 0 errors and no new warnings on 2.5.
+
 ## Bounty Ledger 1.2.0, NCPD Uplink 1.0.1 - 2026-11-26
 ### Fixed
 - NCPD Uplink read the ledger's script fields straight from Lua. CET 1.38.1 returns nil for a script system's fields (methods still work), so the transfer panel, the lifetime line and the rates could stay empty. Bounty Ledger 1.2.0 adds read-only getters (pending total and claims, due time, lifetime figures, last payout, settings); Uplink 1.0.1 calls them and uses the raw field only as a fallback for an older ledger.

@@ -1,3 +1,5 @@
+// 1.2.1 (2026-11-28): a claim is alive when the target is not dead at filing (a Defeat, or no recorded takedown),
+// no longer only with every hit flagged non-lethal / the NPC unconscious. A death before payout still downgrades.
 // 1.2.0 (2026-11-26): getters for the NCPD Uplink window (pending / lifetime totals, due time, rates), because
 // CET 1.38.1 reads a script system's fields as nil (the window showed 0). Nothing else changed.
 // 1.1.9 (2026-11-26): a warrant target that streams back in gets its per-NPC flags back on its next scan.
@@ -20,8 +22,8 @@
 //      Fix: Trash/Weak 1, Normal 2, Rare 3, Officer/Elite 4, Boss 5); every BountyReward.Generic
 //      bounty pays the star price from Mod Settings. Named bounties (Placide, Woodman, NCPD
 //      Most Wanted...) keep their record value (EconomyPunk), without rarity multipliers.
-//   2. Alive pays full, dead pays the dead rate (default 50 %). Alive = knocked out with a
-//      non-lethal takedown and not dead. A claimed-alive target that dies before the payout
+//   2. Alive pays full, dead pays the dead rate (default 50 %). Alive = defeated (downed,
+//      not killed) and not dead when the claim is filed. A claimed-alive target that dies before the payout
 //      drops to the dead rate.
 //   3. No scan, no claim: V's optics must have pulled the record (scanner tooltip or a
 //      completed scan) before the target went down.
@@ -697,7 +699,9 @@ public class BountyLedger extends ScriptableSystem {
   public final func BeginNeutralize(puppet: ref<ScriptedPuppet>, killType: gameKillType, nonlethal: Bool) -> Void {
     let req: ref<CSBLNeutralizeRequest>;
     puppet.csblCtxSet = true;
-    puppet.csblCtxAlive = Equals(killType, gameKillType.Defeat) && nonlethal && !puppet.IsDead();
+    // 1.2.1: a Defeat with V's target not dead counts as alive whatever the non-lethal flag says (the flag is
+    // missing on some knockdowns, which filed live NPCs as deceased). A later death still downgrades the claim.
+    puppet.csblCtxAlive = Equals(killType, gameKillType.Defeat) && !puppet.IsDead();
     req = new CSBLNeutralizeRequest();
     req.hash = EntityID.GetHash(puppet.GetEntityID());
     req.killed = Equals(killType, gameKillType.Normal);
@@ -777,7 +781,7 @@ public class BountyLedger extends ScriptableSystem {
       alive = target.csblCtxAlive;
       how = alive ? "alive" : "dead";
     } else {
-      alive = !target.IsDead() && ScriptedPuppet.IsUnconscious(target);
+      alive = !target.IsDead();
       how = alive ? "alive(state)" : "dead(state)";
     };
     req = new CSBLClaimRequest();
